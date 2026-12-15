@@ -26,6 +26,7 @@ export interface ScenarioQuestion {
   cognitiveLevel: CognitiveLevel;
   maxScore: number;
   expectedAnswer: string;
+  attentionPoints?: string[];
   criteria: ScenarioCriterion[];
 }
 

@@ -1092,7 +1092,8 @@ export default function App() {
           </div>
         </header>
 
-        {/* MASAÜSTÜ HEADER (md ve üzeri) - Profesyonel & Ergonomik */}
+        {/* MASAÜSTÜ HEADER (md ve üzeri) - Maarif menüsünde gizlenir */}
+        {activeTab !== 'maarif' && (
         <header className="hidden md:flex bg-white/95 backdrop-blur-md border-b border-slate-200/90 px-6 py-3 justify-between items-center shadow-xs z-10 shrink-0 sticky top-0">
           <div className="flex items-center gap-4 min-w-0">
             {/* Sınav Adı ve Hızlı Seçim Butonu */}
@@ -1190,14 +1191,17 @@ export default function App() {
             </button>
           </div>
         </header>
+        )}
 
         {/* ANA İÇERİK BİLEŞENLERİ */}
         <main
-          className={`flex-1 overflow-y-auto relative custom-scrollbar scroll-smooth ${
+          className={`flex-1 overflow-y-auto relative custom-scrollbar scroll-smooth overscroll-contain ${
             activeTab === 'print'
               ? 'bg-slate-300/90 p-0 pb-16 md:pb-0'
               : activeTab === 'read'
               ? 'p-0 bg-slate-950 pb-16 md:pb-0'
+              : activeTab === 'maarif'
+              ? 'px-3.5 py-4 sm:px-6 sm:py-7 lg:px-10 lg:py-8 pb-28 md:pb-12 bg-[#F6F8FB] text-slate-900 antialiased selection:bg-indigo-100 selection:text-indigo-950'
               : 'p-3.5 sm:p-5 md:p-6 pb-24 md:pb-10 bg-slate-50/80 antialiased'
           }`}
         >
